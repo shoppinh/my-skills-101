@@ -1,0 +1,58 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "id": "engineering-flow",
+      "title": "Engineering flow",
+      "description": "Idea → ship: grill, PRD, issues, TDD implement, triage, and codebase health.",
+      "skills": [
+        "ask-matt",
+        "setup-matt-pocock-skills",
+        "grilling",
+        "grill-me",
+        "grill-with-docs",
+        "handoff",
+        "to-prd",
+        "to-issues",
+        "implement",
+        "tdd",
+        "code-review",
+        "triage",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "codebase-design",
+        "improve-codebase-architecture",
+        "design-an-interface",
+        "prototype",
+        "research"
+      ]
+    },
+    {
+      "id": "productivity",
+      "title": "Productivity",
+      "description": "Handoffs, UI, shipping, and skill authoring.",
+      "skills": [
+        "work-summary",
+        "frontend-design",
+        "review-and-ship",
+        "find-skills",
+        "write-skill",
+        "writing-great-skills",
+        "teach",
+        "loop-me",
+        "install-skills"
+      ]
+    },
+    {
+      "id": "azure-microsoft",
+      "title": "Azure & Microsoft",
+      "description": "Azure observability, PostgreSQL, and Microsoft Foundry agents.",
+      "skills": [
+        "azure-observability",
+        "azure-postgres",
+        "microsoft-foundry"
+      ]
+    }
+  ]
+}
