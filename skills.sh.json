@@ -34,6 +34,7 @@
       "description": "Handoffs, UI, shipping, and skill authoring.",
       "skills": [
         "work-summary",
+        "spec-to-html",
         "frontend-design",
         "review-and-ship",
         "find-skills",

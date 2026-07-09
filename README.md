@@ -80,6 +80,7 @@ Ask the agent to **`/install-skills`** (or "install my skills") to run the insta
 | Skill | Purpose |
 |---|---|
 | `work-summary` | Session handoff as a skimmable HTML report |
+| `spec-to-html` | Convert markdown design spec to beautiful interactive HTML |
 | `frontend-design` | Production-grade frontend UI styling |
 | `review-and-ship` | Self-review and open a PR/MR |
 | `find-skills` | Discover skills from the open ecosystem |
