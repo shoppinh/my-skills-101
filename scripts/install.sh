@@ -16,7 +16,11 @@ set -euo pipefail
 
 SOURCE="kienmac2k/my-skills-101"
 SCOPE="${SCOPE:-global}"
-AGENT="${AGENT:-cursor}"
+if [[ -n "${ANTIGRAVITY_AGENT-}" ]]; then
+  AGENT="${AGENT:-antigravity}"
+else
+  AGENT="${AGENT:-cursor}"
+fi
 SKILLS="${SKILLS-}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -149,6 +153,51 @@ args+=("${RESOLVED_SKILL_ARGS[@]}")
 echo "Running: npx skills ${args[*]}"
 if ! CI=1 npx skills "${args[@]}" </dev/null; then
   die "skills installation failed"
+fi
+
+if [[ "$AGENT" == "antigravity" ]]; then
+  echo "Ensuring skills are copied to the correct directories for Antigravity..."
+  
+  targets=()
+  if [[ "$SCOPE" == "global" ]]; then
+    targets=(
+      "$HOME/.gemini/antigravity/skills"
+      "$HOME/.gemini/antigravity-cli/skills"
+      "$HOME/.gemini/config/skills"
+    )
+  else
+    targets=(
+      ".agents/skills"
+    )
+  fi
+
+  src_base=""
+  if [[ "$SCOPE" == "global" ]]; then
+    src_base="$HOME/.agents/skills"
+  else
+    src_base=".agents/skills"
+  fi
+
+  if [[ -d "$src_base" ]]; then
+    for skill_dir in "$SCRIPT_DIR/../"*/; do
+      if [[ -f "$skill_dir/SKILL.md" ]]; then
+        skill_name=$(basename "$skill_dir")
+        src="$src_base/$skill_name"
+        if [[ -d "$src" ]]; then
+          for dest in "${targets[@]}"; do
+            abs_src=$(cd "$src" && pwd)
+            abs_dest_parent=$(mkdir -p "$dest" && cd "$dest" && pwd)
+            if [[ "$abs_src" == "$abs_dest_parent/$skill_name" ]]; then
+              continue
+            fi
+            echo "  Copying $skill_name to $dest/$skill_name"
+            rm -rf "$dest/$skill_name"
+            cp -R "$src" "$dest/"
+          done
+        fi
+      fi
+    done
+  fi
 fi
 
 echo "Install completed successfully."
