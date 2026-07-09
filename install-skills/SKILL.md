@@ -1,20 +1,20 @@
 ---
 name: install-skills
-description: Install or update skills from kienmac2k/my-skills-101 using the Skills CLI (npx skills). Use when setting up a new machine, onboarding to this collection, or when the user says install skills, install my skills, or /install-skills.
+description: Install or update skills from shoppinh/my-skills-101 using the Skills CLI (npx skills). Use when setting up a new machine, onboarding to this collection, or when the user says install skills, install my skills, or /install-skills.
 disable-model-invocation: true
 ---
 
 # Install Skills
 
-Install skills from **`kienmac2k/my-skills-101`** with the [Skills CLI](https://skills.sh/). Do not clone this repo into agent directories; use `npx skills add`.
+Install skills from **`shoppinh/my-skills-101`** with the [Skills CLI](https://skills.sh/). Do not clone this repo into agent directories; use `npx skills add`.
 
 ## Source
 
 ```
-kienmac2k/my-skills-101
+shoppinh/my-skills-101
 ```
 
-Equivalent: `https://github.com/kienmac2k/my-skills-101`
+Equivalent: `https://github.com/shoppinh/my-skills-101`
 
 ## Workflow
 
@@ -34,10 +34,10 @@ If the user is in Claude Code, Codex, or another agent, set `-a` accordingly (`-
 
 | Option | Command |
 |---|---|
-| **Everything** | `npx skills add kienmac2k/my-skills-101 --all -g -a cursor -y` |
+| **Everything** | `npx skills add shoppinh/my-skills-101 --all -g -a cursor -y` |
 | **Engineering bundle** | See [Engineering bundle](#engineering-bundle) below |
-| **Specific skills** | `npx skills add kienmac2k/my-skills-101 --skill <name> ... -g -a cursor -y` |
-| **Preview only** | `npx skills add kienmac2k/my-skills-101 -l` |
+| **Specific skills** | `npx skills add shoppinh/my-skills-101 --skill <name> ... -g -a cursor -y` |
+| **Preview only** | `npx skills add shoppinh/my-skills-101 -l` |
 
 Ask only if the user did not say which set they want. Default to **everything** when they say "install my skills" or `/install-skills`.
 
@@ -68,7 +68,7 @@ SKILLS=work-summary,find-skills ./scripts/install.sh
 ## Engineering bundle
 
 ```bash
-npx skills add kienmac2k/my-skills-101 -g -a cursor -y \
+npx skills add shoppinh/my-skills-101 -g -a cursor -y \
   --skill ask-matt \
   --skill setup-matt-pocock-skills \
   --skill grilling --skill grill-me --skill grill-with-docs \

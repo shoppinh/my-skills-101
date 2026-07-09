@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install skills from kienmac2k/my-skills-101 via the Skills CLI.
+# Install skills from shoppinh/my-skills-101 via the Skills CLI.
 #
 # Categories (from skills.sh.json):
 #   engineering-flow | engineering   — idea → ship workflow
@@ -14,9 +14,9 @@
 #   SKILLS=work-summary,find-skills ./scripts/install.sh  # individual skills
 set -euo pipefail
 
-SOURCE="kienmac2k/my-skills-101"
+SOURCE="shoppinh/my-skills-101"
 SCOPE="${SCOPE:-global}"
-if [[ -n "${ANTIGRAVITY_AGENT-}" ]]; then
+if [[ -n "${ANTIGRAVITY_AGENT-}" || -n "${ANTIGRAVITY_LS_ADDRESS-}" || -n "${ANTIGRAVITY_PROJECT_ID-}" ]]; then
   AGENT="${AGENT:-antigravity}"
 else
   AGENT="${AGENT:-cursor}"

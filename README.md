@@ -24,10 +24,10 @@ SKILLS=all ./scripts/install.sh
 
 ```bash
 # Or use npx skills directly
-npx skills add kienmac2k/my-skills-101 --all -g -a cursor -y
+npx skills add shoppinh/my-skills-101 --all -g -a cursor -y
 
 # Preview available skills without installing
-npx skills add kienmac2k/my-skills-101 -l
+npx skills add shoppinh/my-skills-101 -l
 
 # Update installed skills later
 npx skills update -g
@@ -101,7 +101,7 @@ Ask the agent to **`/install-skills`** (or "install my skills") to run the insta
 Install a curated set into a dotfiles or tooling repo, commit `skills-lock.json`, then restore on a new machine:
 
 ```bash
-npx skills add kienmac2k/my-skills-101 --skill work-summary --skill find-skills -a cursor -y
+npx skills add shoppinh/my-skills-101 --skill work-summary --skill find-skills -a cursor -y
 git add skills-lock.json .agents/
 git commit -m "chore: add agent skills"
 
